@@ -1,55 +1,56 @@
 import streamlit as st
-import smtplib
-from email.mime.text import MIMEText
+import streamlit.components.v1 as components
 
-# Function to send email
-def send_email(name, user_email, message):
-    email_sender = st.secrets["gmail"]["email"]
-    email_password = st.secrets["gmail"]["app_password"]
-    email_receiver = email_sender
+# Load EmailJS credentials securely from secrets.toml
+public_key = st.secrets["emailjs"]["public_key"]
+service_id = st.secrets["emailjs"]["service_id"]
+template_id = st.secrets["emailjs"]["template_id"]
 
-    subject = f"New Contact Form Message from {name}"
-    body = f"Name: {name}\nEmail: {user_email}\n\nMessage:\n{message}"
+st.title("📬 Contact Us")
+st.write("Feel free to reach out to us by filling the form below.")
 
-    msg = MIMEText(body)
-    msg["Subject"] = subject
-    msg["From"] = user_email
-    msg["To"] = email_receiver
+# Contact form using Streamlit
+with st.form(key="contact_form"):
+    name = st.text_input("Your Name")
+    email = st.text_input("Your Email")
+    message = st.text_area("Your Message")
+    submit_button = st.form_submit_button("Send")
 
-    try:
-        server = smtplib.SMTP("smtp.gmail.com", 587)
-        server.starttls()
-        server.login(email_sender, email_password)
-        server.sendmail(user_email, email_receiver, msg.as_string())
-        server.quit()
-        return True
-    except Exception as e:
-        st.error(f"❌ Error sending email: {e}")
-        return False
+    if submit_button:
+        if name and email and message:
+            st.success("Sending your message...")
 
-# UI
-def show():
-    st.title("📞 Contact Us - TransPolymer")
-    st.write("We're here to help! Please use the form below to contact us.")
+            js_code = f"""
+                var templateParams = {{
+                    name: "{name}",
+                    email: "{email}",
+                    message: `{message}`
+                }};
 
-    col1, col2 = st.columns(2)
+                emailjs.send("{service_id}", "{template_id}", templateParams, "{public_key}")
+                    .then(function(response) {{
+                        console.log("SUCCESS!", response.status, response.text);
+                        window.parent.postMessage({{"type": "success", "message": "Email sent successfully!"}}, "*");
+                    }}, function(error) {{
+                        console.log("FAILED...", error);
+                        window.parent.postMessage({{"type": "error", "message": "Failed to send email."}}, "*");
+                    }});
+            """
 
-    with col1:
-        st.subheader("📬 Contact Form")
-        name = st.text_input("Name")
-        user_email = st.text_input("Your Email")
-        message = st.text_area("Message")
+            components.html(f"""
+                <html>
+                <head>
+                    <script src="https://cdn.jsdelivr.net/npm/emailjs-com@2.6.4/dist/email.min.js"></script>
+                    <script>
+                        (function() {{
+                            emailjs.init("{public_key}");
+                            {js_code}
+                        }})();
+                    </script>
+                </head>
+                <body></body>
+                </html>
+            """, height=0)
 
-        if st.button("📨 Submit"):
-            if name and user_email and message:
-                if send_email(name, user_email, message):
-                    st.success("✅ Message sent! We’ll reply to your email soon.")
-                else:
-                    st.error("❌ Failed to send. Please try again.")
-            else:
-                st.warning("⚠️ Fill in all fields.")
-
-    with col2:
-        st.subheader("📌 Contact Information")
-        st.write("*TransPolymer Project Team*")
-        st.markdown("[📧 transpolymer2@gmail.com](mailto:transpolymer2@gmail.com)")
+        else:
+            st.error("Please fill out all the fields.")
