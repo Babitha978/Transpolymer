@@ -4,31 +4,30 @@ import prediction
 import about
 import contact
 
-# Set page config
+# ✅ Set page config
 st.set_page_config(page_title="TransPolymer", layout="wide", page_icon="🧪")
 
-# Navigation menu
-st.sidebar.title("🔗 Navigation")
-page = st.sidebar.radio("Select a Page", ["Home", "Predictions", "About", "Contact"])
+# ✅ Page router using a dictionary
+PAGES = {
+    "Home": home,
+    "Predictions": prediction,
+    "About": about,
+    "Contact": contact
+}
 
-# Handle URL query params (e.g., ?page=Contact)
+# ✅ Sidebar Navigation
+st.sidebar.title("🔗 Navigation")
+page = st.sidebar.radio("Select a Page", list(PAGES.keys()))
+
+# ✅ URL parameter override (?page=Contact)
 query_params = st.query_params
 if "page" in query_params:
-    page = query_params["page"][0].capitalize()  # Capitalize to match the radio button options
+    param_page = query_params["page"][0].capitalize()
+    if param_page in PAGES:
+        page = param_page
 
-# Page routing logic
-def load_page(page_name):
-    if page_name == "Home":
-        home.show()
-    elif page_name == "Predictions":
-        prediction.show()
-    elif page_name == "About":
-        about.show()
-    elif page_name == "Contact":
-        contact.show()
-    else:
-        st.error("Page not found")
+# ✅ Load selected page using dictionary
+PAGES[page].show()
 
-# Load the selected page
-load_page(page)
+
 
