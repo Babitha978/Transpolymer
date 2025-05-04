@@ -4,7 +4,7 @@ import streamlit.components.v1 as components
 def show():
     st.title("📬 Contact Us")
     st.write("Feel free to reach out to us by filling the form below.")
-
+    
     public_key = st.secrets["emailjs"]["public_key"]
     service_id = st.secrets["emailjs"]["service_id"]
     template_id = st.secrets["emailjs"]["template_id"]
@@ -49,5 +49,11 @@ def show():
                     <body></body>
                     </html>
                 """, height=0)
+
+                # Optionally add a message to the user on success or failure
+                st.info("Please check your inbox (or spam) for the response.")
             else:
                 st.error("Please fill out all the fields.")
+
+# Call the function to display the contact form
+show()
