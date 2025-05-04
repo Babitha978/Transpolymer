@@ -1,5 +1,7 @@
 import streamlit as st
 
+st.set_page_config(page_title="TransPolymer", layout="wide")
+
 # Import your page files
 import home
 import prediction
@@ -7,7 +9,7 @@ import about
 import contact
 
 # Set up the page configuration
-st.set_page_config(page_title="TransPolymer", layout="wide")
+
 
 # Set up navigation logic
 def load_page(page):
