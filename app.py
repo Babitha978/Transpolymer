@@ -34,7 +34,7 @@ class TransformerRegressor(nn.Module):
 
 # Load model
 model = TransformerRegressor()
-model.load_state_dict(torch.load("tranformer_model.pt", map_location=torch.device('cpu')))
+model.load_state_dict(torch.load("transformer_model.pt", map_location=torch.device('cpu')))
 model.eval()
 
 # Feature Functions
