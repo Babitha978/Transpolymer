@@ -50,10 +50,6 @@ def show():
                     </html>
                 """, height=0)
 
-                # Optionally add a message to the user on success or failure
-                st.info("Please check your inbox (or spam) for the response.")
-            else:
-                st.error("Please fill out all the fields.")
-
+               
 # Call the function to display the contact form
 show()
