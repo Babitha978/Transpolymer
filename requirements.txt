@@ -4,3 +4,4 @@ streamlit
 torch
 transformers
 rdkit-pypi
+pymongo
