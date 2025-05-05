@@ -60,10 +60,12 @@ def load_model():
     model.eval()
     model.to(device)
     return model
+def get_chemberta_embedding(smiles: str):
+    inputs = tokenizer(smiles, return_tensors="pt").to(device)
+    with torch.no_grad():
+        outputs = chemberta(**inputs)
+    return outputs.last_hidden_state.mean(dim=1).cpu()
 
-# ✅ Load tokenizer/model globally
-tokenizer, chemberta = load_chemberta()
-model = load_model()
 
 # ------------------------ Load Scalers ------------------------
 scalers = {
