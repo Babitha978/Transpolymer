@@ -6,3 +6,4 @@ transformers
 rdkit-pypi
 pymongo
 joblib
+scikit-learn
