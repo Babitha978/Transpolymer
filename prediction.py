@@ -24,9 +24,10 @@ def load_chemberta():
     tokenizer = AutoTokenizer.from_pretrained("seyonec/ChemBERTa-zinc-base-v1")
     model = AutoModel.from_pretrained("seyonec/ChemBERTa-zinc-base-v1")
     model.eval()
+    model.to(device)  # Send model to GPU if available
     return tokenizer, model
-
-tokenizer, chemberta = load_chemberta()
+    # Check if CUDA is available for GPU acceleration
+device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 # ------------------------ Load Scalers ------------------------
 scalers = {
@@ -66,25 +67,21 @@ class TransformerRegressor(nn.Module):
         return self.regression_head(x)
 
 # ------------------------ Load Model ------------------------
-# ------------------------ Load Model ------------------------
 @st.cache_resource
 def load_model():
     # Initialize the model architecture first
     model = TransformerRegressor()
 
     # Load the state_dict (weights) from the saved model file
-    state_dict = torch.load("transformer_model.bin", map_location=torch.device("cpu"))
+    state_dict = torch.load("transformer_model.bin", map_location=device)  # Ensure loading on the correct device
 
     # Load the state_dict into the model
     model.load_state_dict(state_dict)
 
     # Set the model to evaluation mode
     model.eval()
+    model.to(device)  # Send model to GPU if available
     return model
-
-# Load the model
-model = load_model()
-
 # ------------------------ Descriptors ------------------------
 def compute_descriptors(smiles: str):
     mol = Chem.MolFromSmiles(smiles)
