@@ -5,7 +5,7 @@ st.set_page_config(page_title="TransPolymer", layout="wide", page_icon="🧪")
 
 # ✅ Import your page modules
 import home
-import prediction
+import prediction 
 import about
 import contact
 
