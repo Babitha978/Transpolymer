@@ -140,7 +140,7 @@ def show():
             embedding = get_chemberta_embedding(smiles_input, tokenizer, chemberta)
 
             combined_input = np.concatenate([embedding, descriptors, fingerprint], axis=1)
-            st.text(f"Input shape: {combined_input.shape} (should be [1, 2058])")
+           
             
             input_tensor = torch.tensor(combined_input, dtype=torch.float32).to(device)
 
