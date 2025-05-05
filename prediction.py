@@ -115,3 +115,14 @@ def predict_properties(smiles: str):
 
     except Exception as e:
         return {"error": str(e)}
+
+# Show function to print the results
+def show(smiles: str):
+    result = predict_properties(smiles)
+    
+    if "error" in result:
+        print(f"Error: {result['error']}")
+    else:
+        print("Predicted Properties for SMILES:", smiles)
+        for key, value in result.items():
+            print(f"{key}: {value}")
