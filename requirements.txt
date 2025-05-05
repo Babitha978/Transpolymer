@@ -5,3 +5,4 @@ torch
 transformers
 rdkit-pypi
 pymongo
+joblib
