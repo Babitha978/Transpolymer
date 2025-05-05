@@ -12,7 +12,7 @@ embedding_model = AutoModel.from_pretrained("seyonec/ChemBERTa-zinc-base-v1")
 
 # Load saved scalers (for inverse_transform)
 scaler_tensile_strength = joblib.load("scaler_Tensile_strength_Mpa_.joblib")  # Scaler for Tensile Strength
-scaler_ionization_energy = joblib.load("scaler_lonization_Energy_eV_.joblib")  # Scaler for Ionization Energy
+scaler_ionization_energy = joblib.load("scaler_Ionization_Energy_eV_.joblib")  # Scaler for Ionization Energy
 scaler_electron_affinity = joblib.load("scaler_Electron_Affinity_eV_.joblib")  # Scaler for Electron Affinity
 scaler_logp = joblib.load("scaler_LogP.joblib")  # Scaler for LogP
 scaler_refractive_index = joblib.load("scaler_Refractive_Index.joblib")  # Scaler for Refractive Index
