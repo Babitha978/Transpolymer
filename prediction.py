@@ -74,14 +74,14 @@ def load_model():
     model = TransformerRegressor()
 
     # Load the state_dict (weights) from the saved model file
-    state_dict = torch.load("transformer_model(1).bin", map_location=device)  # Ensure loading on the correct device
+    try:
+        state_dict = torch.load("transformer_model(1).bin", map_location=device)  # Ensure loading on the correct device
+        model.load_state_dict(state_dict)
+        model.eval()
+        model.to(device)  # Send model to GPU if available
+    except Exception as e:
+        raise ValueError(f"Failed to load model: {e}")
 
-    # Load the state_dict into the model
-    model.load_state_dict(state_dict)
-
-    # Set the model to evaluation mode
-    model.eval()
-    model.to(device)  # Send model to GPU if available
     return model
 
 # ------------------------ Descriptors ------------------------
@@ -139,6 +139,9 @@ def show():
 
     if st.button("Predict"):
         try:
+            # Load the model
+            model = load_model()
+
             mol = Chem.MolFromSmiles(smiles_input)
             if mol is None:
                 st.error("Invalid SMILES string.")
@@ -184,4 +187,6 @@ def show():
         except Exception as e:
             st.error(f"Prediction failed: {e}")
 
- 
+# Running the app
+if __name__ == "__main__":
+    show()
