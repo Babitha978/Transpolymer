@@ -62,10 +62,10 @@ class TransformerRegressor(nn.Module):
         return self.regression_head(x)
 
 # Model hyperparameters (must match training)
-input_dim = 768
+input_dim = 768  # Output size of ChemBERTa model
 hidden_dim = 256
 num_layers = 2
-output_dim = 6
+output_dim = 6  # Number of properties
 
 # Load trained model
 device = torch.device("cpu")
@@ -83,7 +83,7 @@ def predict_properties(smiles: str):
         inputs = tokenizer(smiles, return_tensors="pt")
         with torch.no_grad():
             outputs = embedding_model(**inputs)
-        embedding = outputs.last_hidden_state[:, 0, :]  # Shape: (1, 768)
+        embedding = outputs.last_hidden_state[:, 0, :]  # Extracting the [CLS] token (shape: (1, 768))
 
         # Forward pass through model
         with torch.no_grad():
