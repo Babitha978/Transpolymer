@@ -187,6 +187,4 @@ def show():
         except Exception as e:
             st.error(f"Prediction failed: {e}")
 
-# Running the app
-if __name__ == "__main__":
-    show()
+ 
