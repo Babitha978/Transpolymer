@@ -103,12 +103,17 @@ def get_morgan_fingerprint(smiles, radius=2, n_bits=1280):
     fp = AllChem.GetMorganFingerprintAsBitVect(mol, radius, nBits=n_bits)
     return np.array(fp, dtype=np.float32).reshape(1, -1)
 
-# ------------------------ Embedding ------------------------
-def get_chemberta_embedding(smiles: str):
-    inputs = tokenizer(smiles, return_tensors="pt").to(device)
-    with torch.no_grad():
-        outputs = chemberta(**inputs)
-    return outputs.last_hidden_state.mean(dim=1).cpu()
+# ------------------------ Load ChemBERTa Model + Tokenizer ------------------------
+@st.cache_resource
+def load_chemberta():
+    tokenizer = AutoTokenizer.from_pretrained("seyonec/ChemBERTa-zinc-base-v1")
+    model = AutoModel.from_pretrained("seyonec/ChemBERTa-zinc-base-v1")
+    model.eval()
+    model.to(device)
+    return tokenizer, model
+
+# Load once globally
+tokenizer, chemberta = load_chemberta()
 
 # ------------------------ Save to DB ------------------------
 def save_to_db(smiles, predictions):
