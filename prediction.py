@@ -43,7 +43,7 @@ class TransformerRegressor(nn.Module):
         self.feat_proj = nn.Linear(input_dim, embedding_dim)
         encoder_layer = nn.TransformerEncoderLayer(
             d_model=embedding_dim, nhead=8, dim_feedforward=ff_dim,
-            dropout=0.0, batch_first=True
+            dropout=0.1, batch_first=True
         )
         self.transformer_encoder = nn.TransformerEncoder(encoder_layer, num_layers=num_layers)
         self.regression_head = nn.Sequential(
@@ -54,11 +54,12 @@ class TransformerRegressor(nn.Module):
             nn.Linear(128, output_dim)
         )
 
-    def forward(self, x):
-        x = self.feat_proj(x)
-        x = self.transformer_encoder(x)
-        x = x.mean(dim=1)
-        return self.regression_head(x)
+    def forward(self, x,feat):
+        feat_emb=self.feat_proj(feat)
+        stacked=torch.stack([x,feat_emb],dim=1)
+        encoded=self.transformer_encoder(stacked)
+        aggregated=encoded.mean(dim=1)
+        return self.regression_head(aggregated)
 
 # Load model
 @st.cache_resource
@@ -92,12 +93,12 @@ def compute_descriptors(smiles: str):
     return np.array(desc, dtype=np.float32)
 
 # Morgan fingerprint
-def get_morgan_fingerprint(smiles, radius=2, n_bits=1280):
+def get_morgan_fingerprint(smiles, radius=2, n_bits=2048):
     mol = Chem.MolFromSmiles(smiles)
     if mol is None:
         raise ValueError("Invalid SMILES string.")
     fp = AllChem.GetMorganFingerprintAsBitVect(mol, radius, nBits=n_bits)
-    return np.array(fp, dtype=np.float32)
+    return np.array(fp, dtype=np.float32).reshape(-1,1)
 
 # ChemBERTa embedding
 def get_chemberta_embedding(smiles: str, tokenizer, model):
@@ -105,7 +106,7 @@ def get_chemberta_embedding(smiles: str, tokenizer, model):
     inputs = {k: v.to(device) for k, v in inputs.items()}
     with torch.no_grad():
         outputs = model(**inputs)
-    return outputs.last_hidden_state.mean(dim=1).cpu().numpy()
+    return outputs.last_hidden_state.mean(dim=1).to(device)
 
 # Save to DB
 def save_to_db(smiles, predictions):
@@ -135,21 +136,21 @@ def show():
                 st.error("Invalid SMILES string.")
                 return
 
-            descriptors = compute_descriptors(smiles_input).reshape(1, -1)
-            fingerprint = get_morgan_fingerprint(smiles_input).reshape(1, -1)
+            descriptors = compute_descriptors(smiles_input)
+            descriptors_tensor=torch.tensor(descriptors,dtype=torch.float32).unsqueeze(0)
+            fingerprint = get_morgan_fingerprint(smiles_input)
+            fingerprint_tensor=torch.tensor(fingerprint,dtype=torch.float32)
+            features=torch.cat([descriptors_tensor,fingerprint_tensor],dim=1).to(device)
             embedding = get_chemberta_embedding(smiles_input, tokenizer, chemberta)
 
-            combined_input = np.concatenate([embedding, descriptors, fingerprint], axis=1)
-           
-            
-            input_tensor = torch.tensor(combined_input, dtype=torch.float32).to(device)
 
             with torch.no_grad():
-                preds = model(input_tensor.unsqueeze(1)).cpu().numpy()
+                preds = model(embedding,features)
 
+            preds_np=preds.cpu().numpy()
             keys = list(scalers.keys())
             preds_rescaled = np.concatenate([
-                scalers[keys[i]].inverse_transform(preds[:, [i]])
+                scalers[keys[i]].inverse_transform(preds_np[:, [i]])
                 for i in range(6)
             ], axis=1)
 
