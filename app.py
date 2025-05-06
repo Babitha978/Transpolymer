@@ -28,7 +28,7 @@ def load_page(page_name):
         prediction.show()
     elif page_name == "About":
         about.show()
-    elif page_name == "Contact":
+    elif page_name == "Help":
         contact.show()
     else:
         st.error("Page not found.")
