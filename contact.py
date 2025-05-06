@@ -53,7 +53,7 @@ def show():
     st.markdown("<div class='section-title'>🚀 Getting Started</div>", unsafe_allow_html=True)
     st.markdown("""
     - **Step 1:** Go to the **Prediction** page.
-    - **Step 2:** Enter a valid **SMILES string** or choose a polymer from the dropdown.
+    - **Step 2:** Enter a valid **SMILES string**.
     - **Step 3:** Click **Predict** to see the results.
     - The app will return **six polymer properties** based on your input.
     """)
@@ -91,7 +91,7 @@ def show():
     st.markdown("<div class='section-title'>📬 Support</div>", unsafe_allow_html=True)
     st.markdown("""
     For further help, reach us at 📧 **transpolymer365@gmail.com**  
-    Or report issues on [GitHub](https://github.com/your-username/transpolymer/issues)
+    GitHub - (https://github.com/your-username/transpolymer/issues)
     """)
 
 # Run this file directly for testing
