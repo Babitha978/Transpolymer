@@ -11,7 +11,7 @@ import contact
 
 # ✅ Navigation Sidebar
 st.sidebar.title("🔗 Navigation")
-page = st.sidebar.radio("Select a Page", ["Home", "Predictions", "About", "Contact"])
+page = st.sidebar.radio("Select a Page", ["Home", "Predictions", "About", "Help"])
 
 # ✅ Optional: Override via URL (?page=Contact)
 query_params = st.query_params
