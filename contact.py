@@ -90,8 +90,8 @@ def show():
     # 5. Support
     st.markdown("<div class='section-title'>📬 Support</div>", unsafe_allow_html=True)
     st.markdown("""
-    For further help, reach us at 📧 **transpolymer365@gmail.com**  
-    GitHub - (https://github.com/your-username/transpolymer/issues)
+    For further help, reach us at 📧 **transpolymer2@gmail.com**  
+    GitHub - https://github.com/Transpolymer
     """)
 
 # Run this file directly for testing
