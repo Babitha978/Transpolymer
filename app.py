@@ -17,7 +17,7 @@ page = st.sidebar.radio("Select a Page", ["Home", "Predictions", "About", "Help"
 query_params = st.query_params
 if "page" in query_params:
     param_page = query_params["page"][0].capitalize()
-    if param_page in ["Home", "Predictions", "About", "Contact"]:
+    if param_page in ["Home", "Predictions", "About", "Help"]:
         page = param_page
 
 # ✅ Page loading logic
