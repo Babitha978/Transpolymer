@@ -44,7 +44,7 @@ def reset_password(email, new_password):
 
 def show_login_page():
     # Custom CSS
-     st.markdown("""
+    st.markdown("""
         <style>
             .main .block-container {
                 padding-top: 0rem !important;
