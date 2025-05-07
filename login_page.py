@@ -50,24 +50,25 @@ def reset_password(email, new_password):
         return True
     return False
 
+import streamlit as st
+
 def show_login_page():
-    # Custom CSS
+    st.set_page_config(page_title="TransPolymer Login", layout="centered")
+
     st.markdown("""
     <style>
         html, body, .stApp {
             margin: 0 !important;
             padding: 0 !important;
             height: 100% !important;
-            overflow-x: hidden !important;
-            overflow-y: auto !important;
             background-color: #ffffff !important;
         }
 
         .block-container {
-            padding-top: 0rem !important;
-            padding-bottom: 0rem !important;
-            padding-left: 0rem !important;
-            padding-right: 0rem !important;
+            padding-top: 2rem !important;
+            padding-bottom: 2rem !important;
+            padding-left: 2rem !important;
+            padding-right: 2rem !important;
         }
 
         header, footer, [data-testid="stHeader"] {
@@ -77,67 +78,58 @@ def show_login_page():
         .login-card {
             background-color: #f0f2f6;
             border-radius: 12px;
-            padding: 25px 30px;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            padding: 30px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            max-width: 400px;
+            margin: auto;
         }
 
         .centered-heading {
             text-align: center;
             color: #4B8BBE;
+            font-size: 36px;
+            margin-bottom: 10px;
         }
 
         .subheading {
             text-align: center;
-            color: gray;
+            color: #777;
+            font-size: 16px;
+            margin-bottom: 30px;
         }
 
-        .stButton > button {
+        .stButton>button {
             width: 100%;
-            padding: 6px 0;
-            font-size: 14px;
+            padding: 10px;
             background-color: #4B8BBE;
             color: white;
-            border: none;
-            border-radius: 5px;
+            font-size: 16px;
+            border-radius: 6px;
         }
     </style>
     """, unsafe_allow_html=True)
 
-        # Initialize mode
-        if "auth_mode" not in st.session_state:
-            st.session_state.auth_mode = "login"
+    st.markdown("<h1 class='centered-heading'>TransPolymer</h1>", unsafe_allow_html=True)
+    st.markdown("<p class='subheading'>Get quick predictions using TransPolymer</p>", unsafe_allow_html=True)
 
-        # Title and subtitle
-        st.markdown("<h1 class='centered-heading'>TransPolymer</h1>", unsafe_allow_html=True)
-        st.markdown("<h4 class='subheading'>Get quick predictions using TransPolymer</h4>", unsafe_allow_html=True)
+    with st.container():
+        with st.form("login_form"):
+            st.markdown('<div class="login-card">', unsafe_allow_html=True)
 
-        # Centered form
-        col1, col2, col3 = st.columns([1, 2, 1])
-        with col2:
-            st.markdown("<div class='login-card'>", unsafe_allow_html=True)
+            username = st.text_input("Username", placeholder="Enter your username")
+            password = st.text_input("Password", type="password", placeholder="Enter your password")
 
-            # Auth Mode Toggle using st.radio
-            auth_mode = st.radio("Select", ["Login", "Sign Up", "Forgot Password"], 
-                                 horizontal=True, label_visibility="collapsed")
+            login_btn = st.form_submit_button("Login Now")
 
-            st.session_state.auth_mode = {
-                "Login": "login",
-                "Sign Up": "signup",
-                "Forgot Password": "forgot"
-            }[auth_mode]
-    
-            # --- Login Mode ---
-            if st.session_state.auth_mode == "login":
-                username = st.text_input("Username", key="login_username")
-                password = st.text_input("Password", type="password", key="login_password")
-                if st.button("Login Now"):
-                    if login_user(username, password):
-                        st.session_state.logged_in = True
-                        st.success("Login Successful")
-                        st.rerun()
-                    else:
-                        st.error("Invalid username or password")
-    
+            st.markdown("</div>", unsafe_allow_html=True)
+
+            if login_btn:
+                # Replace with your login logic
+                if username == "admin" and password == "123":
+                    st.success("Logged in successfully!")
+                else:
+                    st.error("Invalid username or password.")
+
         # --- Signup Mode ---
             elif st.session_state.auth_mode == "signup":
                 username = st.text_input("New Username", key="signup_username")
