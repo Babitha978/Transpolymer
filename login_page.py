@@ -46,7 +46,7 @@ def show_login_page():
     # Custom CSS
     st.markdown("""
         <style>
-            .main .block-container {
+            .block-container {
                 padding-top: 0rem !important;
                 padding-bottom: 0rem !important;
             }
