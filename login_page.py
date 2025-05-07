@@ -44,37 +44,39 @@ def reset_password(email, new_password):
 
 def show_login_page():
     # Custom CSS
-    st.markdown("""
-        <style>
-            .block-container {
-                padding-top: 0rem !important;
-                padding-bottom: 0rem !important;
-            }
-            .login-card {
-                background-color: #f0f2f6;
-                border-radius: 12px;
-                padding: 25px 30px;
-                box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-            }
-            .centered-heading {
-                text-align: center;
-                color: #4B8BBE;
-            }
-            .subheading {
-                text-align: center;
-                color: gray;
-            }
-            .stButton > button {
-                width: 100%;
-                padding: 6px 0;
-                font-size: 14px;
-                background-color: #4B8BBE;
-                color: white;
-                border: none;
-                border-radius: 5px;
-            }
-        </style>
-    """, unsafe_allow_html=True)
+st.markdown("""
+    <style>
+        /* Remove all padding and margin from Streamlit's main container */
+        .block-container {
+            padding: 0rem !important;
+            margin: 0rem !important;
+        }
+
+        /* Optionally make the page full height */
+        html, body, .main, .block-container {
+            height: 100% !important;
+        }
+
+        /* Optional: Center the login box vertically */
+        .block-container {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;  /* Change to center if you want vertical center */
+            align-items: center;
+        }
+
+        /* Adjust top spacing of the login card directly */
+        .login-card {
+            margin-top: 0px !important;
+        }
+
+        /* Hide any unnecessary Streamlit styling */
+        header, footer {
+            visibility: hidden;
+        }
+    </style>
+""", unsafe_allow_html=True)
+
 
     # Title and subtitle
     st.markdown("<h1 class='centered-heading'>TransPolymer</h1>", unsafe_allow_html=True)
