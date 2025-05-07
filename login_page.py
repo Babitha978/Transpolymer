@@ -1,7 +1,7 @@
 import streamlit as st
 import bcrypt
 from db import get_database
- 
+
 # ✅ MUST be the first Streamlit command
 st.set_page_config(
     page_title="TransPolymer",
@@ -9,10 +9,6 @@ st.set_page_config(
     initial_sidebar_state="collapsed",
     page_icon="🧪"
 )
-
-import bcrypt
-from db import get_database
-
 
 def create_users_collection():
     db = get_database()
@@ -56,7 +52,7 @@ def reset_password(email, new_password):
 
 def show_login_page():
     # Custom CSS
-   st.markdown("""
+    st.markdown("""
 <style>
     html, body, .stApp {
         margin: 0 !important;
@@ -107,6 +103,9 @@ def show_login_page():
 </style>
 """, unsafe_allow_html=True)
 
+    # Initialize mode
+    if "auth_mode" not in st.session_state:
+        st.session_state.auth_mode = "login"
 
     # Title and subtitle
     st.markdown("<h1 class='centered-heading'>TransPolymer</h1>", unsafe_allow_html=True)
@@ -117,20 +116,15 @@ def show_login_page():
     with col2:
         st.markdown("<div class='login-card'>", unsafe_allow_html=True)
 
-        # Auth mode toggle
-        col_login, col_signup = st.columns(2)
-        with col_login:
-            if st.button("Login", key="login_btn"):
-                st.session_state.auth_mode = "login"
-        with col_signup:
-            if st.button("Sign Up", key="signup_btn"):
-                st.session_state.auth_mode = "signup"
+        # Auth Mode Toggle using st.radio
+        auth_mode = st.radio("Select", ["Login", "Sign Up", "Forgot Password"], 
+                             horizontal=True, label_visibility="collapsed")
 
-        # Set default mode
-        if "auth_mode" not in st.session_state:
-            st.session_state.auth_mode = "login"
-
-        st.markdown("<br>", unsafe_allow_html=True)
+        st.session_state.auth_mode = {
+            "Login": "login",
+            "Sign Up": "signup",
+            "Forgot Password": "forgot"
+        }[auth_mode]
 
         # --- Login Mode ---
         if st.session_state.auth_mode == "login":
@@ -143,9 +137,6 @@ def show_login_page():
                     st.rerun()
                 else:
                     st.error("Invalid username or password")
-            if st.button("Forgot Password?"):
-                st.session_state.auth_mode = "forgot"
-                st.rerun()
 
         # --- Signup Mode ---
         elif st.session_state.auth_mode == "signup":
@@ -173,3 +164,4 @@ def show_login_page():
                     st.error("Email not found.")
 
         st.markdown("</div>", unsafe_allow_html=True)
+
