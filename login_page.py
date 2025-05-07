@@ -44,38 +44,38 @@ def reset_password(email, new_password):
 
 def show_login_page():
     # Custom CSS
-st.markdown("""
-    <style>
-        /* Remove all padding and margin from Streamlit's main container */
-        .block-container {
-            padding: 0rem !important;
-            margin: 0rem !important;
-        }
+    st.markdown("""
+        <style>
+            /* Remove all padding and margin from Streamlit's main container */
+            .block-container {
+                padding: 0rem !important;
+                margin: 0rem !important;
+            }
 
-        /* Optionally make the page full height */
-        html, body, .main, .block-container {
-            height: 100% !important;
-        }
+            /* Optionally make the page full height */
+            html, body, .main, .block-container {
+                height: 100% !important;
+            }
 
-        /* Optional: Center the login box vertically */
-        .block-container {
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-start;  /* Change to center if you want vertical center */
-            align-items: center;
-        }
+            /* Optional: Center the login box vertically */
+            .block-container {
+                display: flex;
+                flex-direction: column;
+                justify-content: flex-start;  /* Change to center if you want vertical center */
+                align-items: center;
+            }
 
-        /* Adjust top spacing of the login card directly */
-        .login-card {
-            margin-top: 0px !important;
-        }
+            /* Adjust top spacing of the login card directly */
+            .login-card {
+                margin-top: 0px !important;
+            }
 
-        /* Hide any unnecessary Streamlit styling */
-        header, footer {
-            visibility: hidden;
-        }
-    </style>
-""", unsafe_allow_html=True)
+            /* Hide any unnecessary Streamlit styling */
+            header, footer {
+                visibility: hidden;
+            }
+        </style>
+    """, unsafe_allow_html=True)
 
 
     # Title and subtitle
