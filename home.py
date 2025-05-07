@@ -1,7 +1,18 @@
 import streamlit as st
 import streamlit.components.v1 as components
+from streamlit_extras.switch_page_button import switch_page
+import login_page
+
 
 def show():
+    # Top-right Logout button
+    col1, col2 = st.columns([8, 2])
+    with col2:
+        if st.button("Logout", key="logout_btn"):
+            st.session_state.logged_in = False
+            st.session_state.page = "Home"
+            st.rerun()
+
     # Hero Section
     st.markdown("""
     <div style="background: linear-gradient(to right, #2c3e50, #3498db); height: 300px;">
@@ -36,7 +47,6 @@ def show():
     """, height=120)
 
     # Flip Cards
-     # Flip Cards
     st.markdown("""
     <style>
         .card-container { display: flex; justify-content: center; gap: 20px; margin-top: 50px; }
@@ -72,28 +82,27 @@ def show():
     """, unsafe_allow_html=True)
 
     st.markdown("""
-<div style='
-    padding: 25px;
-    background: #fcf3cf;
-    border-left: 6px solid #f39c12;
-    border-radius: 12px;
-    margin-top: 20px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-'>
-    <h4 style='color: #d35400; text-align: center; font-family: Arial;'>What is TransPolymer?</h4>
-    <p style='color: #333; font-size: 16px; text-align: center; font-family: Arial;'>
-        <strong style="color: #e67e22;">TransPolymer</strong> is a powerful AI assistant that predicts physical and chemical properties of polymers using deep learning techniques.<br>
-        It transforms molecular SMILES strings into property insights within seconds.
-    </p>
-    <div style='display: flex; flex-direction: column; align-items: center;'>
-        <ul style='color: #e67e22; font-size: 15px; list-style: none; padding-left: 0; text-align: left; font-family: Arial;'>
-            <li>⚡ Fast predictions driven by Transformer architecture</li>
-            <li>🔍 Supports polymer innovation and discovery</li>
-        </ul>
+    <div style='
+        padding: 25px;
+        background: #fcf3cf;
+        border-left: 6px solid #f39c12;
+        border-radius: 12px;
+        margin-top: 20px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    '>
+        <h4 style='color: #d35400; text-align: center; font-family: Arial;'>What is TransPolymer?</h4>
+        <p style='color: #333; font-size: 16px; text-align: center; font-family: Arial;'>
+            <strong style="color: #e67e22;">TransPolymer</strong> is a powerful AI assistant that predicts physical and chemical properties of polymers using deep learning techniques.<br>
+            It transforms molecular SMILES strings into property insights within seconds.
+        </p>
+        <div style='display: flex; flex-direction: column; align-items: center;'>
+            <ul style='color: #e67e22; font-size: 15px; list-style: none; padding-left: 0; text-align: left; font-family: Arial;'>
+                <li>⚡ Fast predictions driven by Transformer architecture</li>
+                <li>🔍 Supports polymer innovation and discovery</li>
+            </ul>
+        </div>
     </div>
-</div>
-""", unsafe_allow_html=True)
-
+    """, unsafe_allow_html=True)
 
     # Circular Layout
     components.html("""
