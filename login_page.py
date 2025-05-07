@@ -53,115 +53,115 @@ def reset_password(email, new_password):
 def show_login_page():
     # Custom CSS
     st.markdown("""
-<style>
-    html, body, .stApp {
-        margin: 0 !important;
-        padding: 0 !important;
-        height: 100% !important;
-        overflow-x: hidden !important;
-        overflow-y: auto !important;
-        background-color: #ffffff !important;
-    }
+    <style>
+        html, body, .stApp {
+            margin: 0 !important;
+            padding: 0 !important;
+            height: 100% !important;
+            overflow-x: hidden !important;
+            overflow-y: auto !important;
+            background-color: #ffffff !important;
+        }
 
-    .block-container {
-        padding-top: 0rem !important;
-        padding-bottom: 0rem !important;
-        padding-left: 0rem !important;
-        padding-right: 0rem !important;
-    }
+        .block-container {
+            padding-top: 0rem !important;
+            padding-bottom: 0rem !important;
+            padding-left: 0rem !important;
+            padding-right: 0rem !important;
+        }
 
-    header, footer, [data-testid="stHeader"] {
-        display: none !important;
-    }
+        header, footer, [data-testid="stHeader"] {
+            display: none !important;
+        }
 
-    .login-card {
-        background-color: #f0f2f6;
-        border-radius: 12px;
-        padding: 25px 30px;
-        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-    }
+        .login-card {
+            background-color: #f0f2f6;
+            border-radius: 12px;
+            padding: 25px 30px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
 
-    .centered-heading {
-        text-align: center;
-        color: #4B8BBE;
-    }
+        .centered-heading {
+            text-align: center;
+            color: #4B8BBE;
+        }
 
-    .subheading {
-        text-align: center;
-        color: gray;
-    }
+        .subheading {
+            text-align: center;
+            color: gray;
+        }
 
-    .stButton > button {
-        width: 100%;
-        padding: 6px 0;
-        font-size: 14px;
-        background-color: #4B8BBE;
-        color: white;
-        border: none;
-        border-radius: 5px;
-    }
-</style>
-""", unsafe_allow_html=True)
+        .stButton > button {
+            width: 100%;
+            padding: 6px 0;
+            font-size: 14px;
+            background-color: #4B8BBE;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+    </style>
+    """, unsafe_allow_html=True)
 
-    # Initialize mode
-    if "auth_mode" not in st.session_state:
-        st.session_state.auth_mode = "login"
+        # Initialize mode
+        if "auth_mode" not in st.session_state:
+            st.session_state.auth_mode = "login"
 
-    # Title and subtitle
-    st.markdown("<h1 class='centered-heading'>TransPolymer</h1>", unsafe_allow_html=True)
-    st.markdown("<h4 class='subheading'>Get quick predictions using TransPolymer</h4>", unsafe_allow_html=True)
+        # Title and subtitle
+        st.markdown("<h1 class='centered-heading'>TransPolymer</h1>", unsafe_allow_html=True)
+        st.markdown("<h4 class='subheading'>Get quick predictions using TransPolymer</h4>", unsafe_allow_html=True)
 
-    # Centered form
-    col1, col2, col3 = st.columns([1, 2, 1])
-    with col2:
-        st.markdown("<div class='login-card'>", unsafe_allow_html=True)
+        # Centered form
+        col1, col2, col3 = st.columns([1, 2, 1])
+        with col2:
+            st.markdown("<div class='login-card'>", unsafe_allow_html=True)
 
-        # Auth Mode Toggle using st.radio
-        auth_mode = st.radio("Select", ["Login", "Sign Up", "Forgot Password"], 
-                             horizontal=True, label_visibility="collapsed")
+            # Auth Mode Toggle using st.radio
+            auth_mode = st.radio("Select", ["Login", "Sign Up", "Forgot Password"], 
+                                 horizontal=True, label_visibility="collapsed")
 
-        st.session_state.auth_mode = {
-            "Login": "login",
-            "Sign Up": "signup",
-            "Forgot Password": "forgot"
-        }[auth_mode]
-
-        # --- Login Mode ---
-        if st.session_state.auth_mode == "login":
-            username = st.text_input("Username", key="login_username")
-            password = st.text_input("Password", type="password", key="login_password")
-            if st.button("Login Now"):
-                if login_user(username, password):
-                    st.session_state.logged_in = True
-                    st.success("Login Successful")
-                    st.rerun()
-                else:
-                    st.error("Invalid username or password")
-
+            st.session_state.auth_mode = {
+                "Login": "login",
+                "Sign Up": "signup",
+                "Forgot Password": "forgot"
+            }[auth_mode]
+    
+            # --- Login Mode ---
+            if st.session_state.auth_mode == "login":
+                username = st.text_input("Username", key="login_username")
+                password = st.text_input("Password", type="password", key="login_password")
+                if st.button("Login Now"):
+                    if login_user(username, password):
+                        st.session_state.logged_in = True
+                        st.success("Login Successful")
+                        st.rerun()
+                    else:
+                        st.error("Invalid username or password")
+    
         # --- Signup Mode ---
-        elif st.session_state.auth_mode == "signup":
-            username = st.text_input("New Username", key="signup_username")
-            first_name = st.text_input("First Name", key="signup_first_name")
-            last_name = st.text_input("Last Name", key="signup_last_name")
-            email = st.text_input("Email", key="signup_email")
-            password = st.text_input("Password", type="password", key="signup_password")
+            elif st.session_state.auth_mode == "signup":
+                username = st.text_input("New Username", key="signup_username")
+                first_name = st.text_input("First Name", key="signup_first_name")
+                last_name = st.text_input("Last Name", key="signup_last_name")
+                email = st.text_input("Email", key="signup_email")
+                password = st.text_input("Password", type="password", key="signup_password")
 
-            if st.button("Create Account"):
-                signup(username, first_name, last_name, email, password)
-                st.session_state.auth_mode = "login"
-                st.rerun()
-
-        # --- Forgot Password Mode ---
-        elif st.session_state.auth_mode == "forgot":
-            email = st.text_input("Enter registered email", key="forgot_email")
-            new_password = st.text_input("New password", type="password", key="forgot_password")
-            if st.button("Reset Password"):
-                if reset_password(email, new_password):
-                    st.success("Password reset successful. Please login.")
+                if st.button("Create Account"):
+                    signup(username, first_name, last_name, email, password)
                     st.session_state.auth_mode = "login"
                     st.rerun()
-                else:
-                    st.error("Email not found.")
 
-        st.markdown("</div>", unsafe_allow_html=True)
+            # --- Forgot Password Mode ---
+            elif st.session_state.auth_mode == "forgot":
+                email = st.text_input("Enter registered email", key="forgot_email")
+                new_password = st.text_input("New password", type="password", key="forgot_password")
+                if st.button("Reset Password"):
+                    if reset_password(email, new_password):
+                        st.success("Password reset successful. Please login.")
+                        st.session_state.auth_mode = "login"
+                        st.rerun()
+                    else:
+                        st.error("Email not found.")
+
+            st.markdown("</div>", unsafe_allow_html=True)
 
