@@ -2,6 +2,14 @@ import streamlit as st
 import bcrypt
 from db import get_database
 
+# ✅ MUST be the first Streamlit command
+st.set_page_config(
+    page_title="TransPolymer",
+    layout="wide",
+    initial_sidebar_state="collapsed",
+    page_icon="🧪"
+)
+
 def create_users_collection():
     db = get_database()
     if "users" not in db.list_collection_names():
@@ -45,36 +53,75 @@ def reset_password(email, new_password):
 def show_login_page():
     # Custom CSS
     st.markdown("""
-        <style>
-            .main .block-container {
-                padding-top: 1rem !important;
-                padding-bottom: 1rem !important;
-            }
-            .login-card {
-                background-color: #f0f2f6;
-                border-radius: 12px;
-                padding: 25px 30px;
-                box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-            }
-            .centered-heading {
-                text-align: center;
-                color: #4B8BBE;
-            }
-            .subheading {
-                text-align: center;
-                color: gray;
-            }
-            .stButton > button {
-                width: 100%;
-                padding: 6px 0;
-                font-size: 14px;
-                background-color: #4B8BBE;
-                color: white;
-                border: none;
-                border-radius: 5px;
-            }
-        </style>
-    """, unsafe_allow_html=True)
+<style>
+    html, body, .stApp {
+        margin: 0 !important;
+        padding: 0 !important;
+        height: 100% !important;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+        background-color: #1C2526 !important;  /* Dark background */
+    }
+
+    .block-container {
+        padding-top: 0rem !important;
+        padding-bottom: 0rem !important;
+        padding-left: 0rem !important;
+        padding-right: 0rem !important;
+    }
+
+    header, footer, [data-testid="stHeader"] {
+        display: none !important;
+    }
+
+    .login-card {
+        background-color: transparent !important;  /* No background for the card */
+        border-radius: 12px;
+        padding: 25px 30px;
+    }
+
+    .centered-heading {
+        text-align: center;
+        color: #4B8BBE;
+    }
+
+    .subheading {
+        text-align: center;
+        color: gray;
+    }
+
+    .stButton > button {
+        width: 100%;
+        padding: 6px 0;
+        font-size: 14px;
+        background-color: #4B8BBE;
+        color: white;
+        border: none;
+        border-radius: 5px;
+    }
+
+    div[data-baseweb="radio"] > div {
+        background-color: #4B8BBE !important;
+        color: white !important;
+        border-radius: 5px !important;
+    }
+
+    .stTextInput > div > div > input {
+        background-color: #2E3B3E !important;  /* Dark input field background */
+        color: white !important;
+        border: none !important;
+        border-radius: 5px !important;
+    }
+
+    .stTextInput > div > div > label {
+        color: white !important;  /* Input label color */
+    }
+</style>
+""", unsafe_allow_html=True)
+
+    # Initialize mode
+    if "auth_mode" not in st.session_state:
+        st.session_state.auth_mode = "login"
 
     # Title and subtitle
     st.markdown("<h1 class='centered-heading'>TransPolymer</h1>", unsafe_allow_html=True)
@@ -85,20 +132,15 @@ def show_login_page():
     with col2:
         st.markdown("<div class='login-card'>", unsafe_allow_html=True)
 
-        # Auth mode toggle
-        col_login, col_signup = st.columns(2)
-        with col_login:
-            if st.button("Login", key="login_btn"):
-                st.session_state.auth_mode = "login"
-        with col_signup:
-            if st.button("Sign Up", key="signup_btn"):
-                st.session_state.auth_mode = "signup"
+        # Auth Mode Toggle using st.radio
+        auth_mode = st.radio("Select", ["Login", "Sign Up", "Forgot Password"], 
+                             horizontal=True, label_visibility="collapsed")
 
-        # Set default mode
-        if "auth_mode" not in st.session_state:
-            st.session_state.auth_mode = "login"
-
-        st.markdown("<br>", unsafe_allow_html=True)
+        st.session_state.auth_mode = {
+            "Login": "login",
+            "Sign Up": "signup",
+            "Forgot Password": "forgot"
+        }[auth_mode]
 
         # --- Login Mode ---
         if st.session_state.auth_mode == "login":
@@ -111,9 +153,7 @@ def show_login_page():
                     st.rerun()
                 else:
                     st.error("Invalid username or password")
-            if st.button("Forgot Password?"):
-                st.session_state.auth_mode = "forgot"
-                st.rerun()
+            st.markdown("<a href='#' style='color: #4B8BBE; text-align: center; display: block;'>Forgot Password?</a>", unsafe_allow_html=True)
 
         # --- Signup Mode ---
         elif st.session_state.auth_mode == "signup":
@@ -141,3 +181,6 @@ def show_login_page():
                     st.error("Email not found.")
 
         st.markdown("</div>", unsafe_allow_html=True)
+
+# Call the function to display the login page
+show_login_page()
