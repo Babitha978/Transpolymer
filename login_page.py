@@ -51,52 +51,57 @@ def reset_password(email, new_password):
 
 def show_login_page():
     # Custom CSS
-    st.markdown("""
-    <style>
-        html, body, .stApp {
-            margin: 0 !important;
-            padding: 0 !important;
-            overflow-x: hidden;
-        }
+   st.markdown("""
+<style>
+    html, body, .stApp {
+        margin: 0 !important;
+        padding: 0 !important;
+        height: 100% !important;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+        background-color: #ffffff !important;
+    }
 
-        .main .block-container {
-            padding-top: 0rem !important;
-            padding-bottom: 0rem !important;
-        }
+    .block-container {
+        padding-top: 0rem !important;
+        padding-bottom: 0rem !important;
+        padding-left: 0rem !important;
+        padding-right: 0rem !important;
+    }
 
-        header, footer {
-            visibility: hidden;
-            height: 0px;
-        }
+    header, footer, [data-testid="stHeader"] {
+        display: none !important;
+    }
 
-        .login-card {
-            background-color: #f0f2f6;
-            border-radius: 12px;
-            padding: 25px 30px;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-        }
+    .login-card {
+        background-color: #f0f2f6;
+        border-radius: 12px;
+        padding: 25px 30px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
 
-        .centered-heading {
-            text-align: center;
-            color: #4B8BBE;
-        }
+    .centered-heading {
+        text-align: center;
+        color: #4B8BBE;
+    }
 
-        .subheading {
-            text-align: center;
-            color: gray;
-        }
+    .subheading {
+        text-align: center;
+        color: gray;
+    }
 
-        .stButton > button {
-            width: 100%;
-            padding: 6px 0;
-            font-size: 14px;
-            background-color: #4B8BBE;
-            color: white;
-            border: none;
-            border-radius: 5px;
-        }
-    </style>
+    .stButton > button {
+        width: 100%;
+        padding: 6px 0;
+        font-size: 14px;
+        background-color: #4B8BBE;
+        color: white;
+        border: none;
+        border-radius: 5px;
+    }
+</style>
 """, unsafe_allow_html=True)
+
 
     # Title and subtitle
     st.markdown("<h1 class='centered-heading'>TransPolymer</h1>", unsafe_allow_html=True)
