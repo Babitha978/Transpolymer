@@ -44,11 +44,19 @@ def reset_password(email, new_password):
 
 def show_login_page():
     # Custom CSS
-    st.markdown("""
+       st.markdown("""
         <style>
             .main .block-container {
-                padding-top: 1rem !important;
+                padding-top: 0rem !important;
                 padding-bottom: 1rem !important;
+            }
+
+            header, footer {
+                visibility: hidden;
+            }
+
+            .stApp {
+                padding-top: 0rem !important;
             }
             .login-card {
                 background-color: #f0f2f6;
