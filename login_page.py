@@ -1,13 +1,18 @@
 import streamlit as st
 import bcrypt
 from db import get_database
-import streamlit as st
-
+ 
+# ✅ MUST be the first Streamlit command
 st.set_page_config(
     page_title="TransPolymer",
     layout="wide",
-    initial_sidebar_state="collapsed"
+    initial_sidebar_state="collapsed",
+    page_icon="🧪"
 )
+
+import bcrypt
+from db import get_database
+
 
 def create_users_collection():
     db = get_database()
