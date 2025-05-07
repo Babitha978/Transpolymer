@@ -47,8 +47,8 @@ def show_login_page():
     st.markdown("""
         <style>
             .main .block-container {
-                padding-top: 1rem !important;
-                padding-bottom: 1rem !important;
+                padding-top: 0rem !important;
+                padding-bottom: 0rem !important;
             }
             .login-card {
                 background-color: #f0f2f6;
