@@ -82,7 +82,7 @@ def show_login_page():
                 border-radius: 5px;
             }
         </style>
-    """, unsafe_allow_html=True)
+""", unsafe_allow_html=True)
 
     # Title and subtitle
     st.markdown("<h1 class='centered-heading'>TransPolymer</h1>", unsafe_allow_html=True)
