@@ -8,3 +8,5 @@ pymongo
 joblib
 scikit-learn
 streamlit-extras
+bcrypt
+
