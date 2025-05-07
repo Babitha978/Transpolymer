@@ -1,6 +1,13 @@
 import streamlit as st
 import bcrypt
 from db import get_database
+import streamlit as st
+
+st.set_page_config(
+    page_title="TransPolymer",
+    layout="wide",
+    initial_sidebar_state="collapsed"
+)
 
 def create_users_collection():
     db = get_database()
@@ -45,43 +52,50 @@ def reset_password(email, new_password):
 def show_login_page():
     # Custom CSS
     st.markdown("""
-        <style>
-            .main .block-container {
-                padding-top: 0rem !important;
-                padding-bottom: 1rem !important;
-            }
+    <style>
+        html, body, .stApp {
+            margin: 0 !important;
+            padding: 0 !important;
+            overflow-x: hidden;
+        }
 
-            header, footer {
-                visibility: hidden;
-            }
+        .main .block-container {
+            padding-top: 0rem !important;
+            padding-bottom: 0rem !important;
+        }
 
-            .stApp {
-                padding-top: 0rem !important;
-            }
-            .login-card {
-                background-color: #f0f2f6;
-                border-radius: 12px;
-                padding: 25px 30px;
-                box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-            }
-            .centered-heading {
-                text-align: center;
-                color: #4B8BBE;
-            }
-            .subheading {
-                text-align: center;
-                color: gray;
-            }
-            .stButton > button {
-                width: 100%;
-                padding: 6px 0;
-                font-size: 14px;
-                background-color: #4B8BBE;
-                color: white;
-                border: none;
-                border-radius: 5px;
-            }
-        </style>
+        header, footer {
+            visibility: hidden;
+            height: 0px;
+        }
+
+        .login-card {
+            background-color: #f0f2f6;
+            border-radius: 12px;
+            padding: 25px 30px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .centered-heading {
+            text-align: center;
+            color: #4B8BBE;
+        }
+
+        .subheading {
+            text-align: center;
+            color: gray;
+        }
+
+        .stButton > button {
+            width: 100%;
+            padding: 6px 0;
+            font-size: 14px;
+            background-color: #4B8BBE;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+    </style>
 """, unsafe_allow_html=True)
 
     # Title and subtitle
