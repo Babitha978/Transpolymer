@@ -49,7 +49,6 @@ def reset_password(email, new_password):
         db.users.update_one({"email": email}, {"$set": {"password": hashed}})
         return True
     return False
-
 def show_login_page():
     # Custom CSS
     st.markdown("""
@@ -88,6 +87,7 @@ def show_login_page():
     .subheading {
         text-align: center;
         color: gray;
+        margin-bottom: 0 !important;  /* Reduce space below subtitle */
     }
 
     .stButton > button {
@@ -104,6 +104,7 @@ def show_login_page():
         background-color: #4B8BBE !important;
         color: white !important;
         border-radius: 5px !important;
+        margin-top: 0 !important;  /* Remove space above radio buttons */
     }
 
     .stTextInput > div > div > input {
@@ -181,6 +182,3 @@ def show_login_page():
                     st.error("Email not found.")
 
         st.markdown("</div>", unsafe_allow_html=True)
-
-# Call the function to display the login page
-show_login_page()
