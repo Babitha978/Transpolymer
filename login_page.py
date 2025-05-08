@@ -79,16 +79,6 @@ def show_login_page():
                 padding-bottom: 0 !important;
             }
             
-            .login-card {
-                background: rgba(30, 33, 43, 0.6);
-                backdrop-filter: blur(10px);
-                border-radius: 16px;
-                padding: 30px;
-                box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-                transition: all 0.3s ease;
-                border: 1px solid rgba(255, 255, 255, 0.1);
-                margin-top: 10px;
-            }
             
             .app-header-container {
                 margin: 0 !important;
