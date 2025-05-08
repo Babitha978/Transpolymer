@@ -47,8 +47,9 @@ def show_login_page():
             .login-card {
                 background-color: #f0f2f6;
                 border-radius: 12px;
-                padding: 25px 30px;
+                padding: 15px 30px;  /* Reduced padding-top from 25px to 15px */
                 box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+                margin-top: 0;  /* Ensure no extra margin on top */
             }
             .centered-heading {
                 text-align: center;
@@ -88,7 +89,7 @@ def show_login_page():
         if "auth_mode" not in st.session_state:
             st.session_state.auth_mode = "login"
 
-        st.markdown("<br>", unsafe_allow_html=True)
+        # Removed the <br> tag to eliminate extra spacing
 
         # --- Login Mode ---
         if st.session_state.auth_mode == "login":
