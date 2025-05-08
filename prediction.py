@@ -390,7 +390,6 @@ def show():
                 st.markdown("<div class='info-box'>", unsafe_allow_html=True)
                 st.markdown("### Molecule Properties")
                 st.write(f"**Formula:** {Chem.rdMolDescriptors.CalcMolFormula(mol)}")
-                st.write(f"**Molecular Weight:** {Descriptors.MolWt(mol):.2f} g/mol")
                 st.write(f"**Rings:** {Descriptors.RingCount(mol)}")
                 st.write(f"**H-Bond Donors:** {Descriptors.NumHDonors(mol)}")
                 st.write(f"**H-Bond Acceptors:** {Descriptors.NumHAcceptors(mol)}")
