@@ -232,7 +232,15 @@ def get_molecule_image(smiles):
         return base64.b64encode(buffered.getvalue()).decode()
     return None
 
- 
+# Example SMILES for users to try
+EXAMPLE_SMILES = [
+    "CC(C)(C)CC(C)(C)C",  # Polyisobutylene
+    "CCC(C)CC(C)CC",      # Polypropylene
+    "CCCCCCCC",           # Polyethylene
+    "CC(C)(c1ccccc1)C",   # Polystyrene
+    "COC(=O)C(C)OC(=O)C", # PMMA
+]
+
 # Get history from database
 def get_prediction_history(limit=5):
     db = get_database()
@@ -299,7 +307,18 @@ def show_sidebar():
     else:
         st.sidebar.write("No prediction history available.")
 
- 
+# Show example SMILES
+def show_examples():
+    st.markdown("<div class='sub-header'>Example SMILES</div>", unsafe_allow_html=True)
+    cols = st.columns(len(EXAMPLE_SMILES))
+    
+    for i, (col, smiles) in enumerate(zip(cols, EXAMPLE_SMILES)):
+        polymer_name = ["Polyisobutylene", "Polypropylene", "Polyethylene", "Polystyrene", "PMMA"][i]
+        with col:
+            if st.button(f"{polymer_name}", key=f"example_{i}"):
+                st.session_state.smiles_input = smiles
+                st.experimental_rerun()
+
 # Property visualization
 def visualize_properties(results):
     st.markdown("<div class='sub-header'>Property Visualization</div>", unsafe_allow_html=True)
