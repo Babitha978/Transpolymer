@@ -110,7 +110,7 @@ def show_login_page():
             # Find this CSS class in your show_login_page() function:
 
             .stButton > button {
-                width: 60%; /* Change from 100% to 70% or any desired width */
+                width: 60%; /* Set a fixed width for all buttons - adjust percentage as needed */
                 padding: 12px 0;
                 font-size: 16px;
                 background: linear-gradient(90deg, #4B8BBE, #306998);
@@ -122,9 +122,22 @@ def show_login_page():
                 font-weight: 500;
                 box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
                 margin-top: 10px;
-                margin-left: auto; /* Add this line to center the button */
-                margin-right: auto; /* Add this line to center the button */
-                display: block; /* Add this line to make margins work */
+                margin-left: auto; /* Center the button */
+                margin-right: auto; /* Center the button */
+                display: block; /* Makes margin auto work for centering */
+            }
+                
+            /* This ensures button containers are also centered */
+            [data-testid="stButton"] {
+                    text-align: center !important;
+                    display: flex !important;
+                    justify-content: center !important;
+            }
+                
+            /* Force container to center contents */
+            .element-container:has(.stButton) {
+                    display: flex !important;
+                    justify-content: center !important;
             }
             
             .stButton > button:hover {
