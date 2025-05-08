@@ -48,21 +48,29 @@ def show_login_page():
             
             * {
                 font-family: 'Poppins', sans-serif;
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
             }
             
-            .main .block-container {
-                padding-top: 0.5rem !important;
-                padding-bottom: 1rem !important;
+            /* Override Streamlit's default spacing */
+            .block-container {
+                padding-top: 0 !important;
+                padding-bottom: 0 !important;
+                margin-top: 0 !important;
                 max-width: 1000px;
             }
             
-            /* Remove default Streamlit padding */
-            .css-18e3th9 {
+            /* Target all Streamlit containers */
+            .css-18e3th9, .css-1d391kg, .css-1wrcr25, .css-ocqkz7, .css-j7qwjs {
                 padding-top: 0 !important;
+                margin-top: 0 !important;
             }
             
-            .css-1d391kg {
-                padding-top: 0 !important;
+            /* Override header spacing */
+            header {
+                margin-bottom: 0 !important;
+                padding-bottom: 0 !important;
             }
             
             .login-card {
@@ -73,6 +81,13 @@ def show_login_page():
                 box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
                 transition: all 0.3s ease;
                 border: 1px solid rgba(255, 255, 255, 0.18);
+                margin-top: 10px;
+            }
+            
+            .app-header-container {
+                margin: 0 !important;
+                padding: 0 !important;
+                line-height: 1 !important;
             }
             
             .centered-heading {
@@ -81,18 +96,18 @@ def show_login_page():
                 background: linear-gradient(90deg, #4B8BBE, #306998);
                 -webkit-background-clip: text;
                 -webkit-text-fill-color: transparent;
-                margin-bottom: 0;
-                padding-bottom: 0;
-                line-height: 1.2;
+                margin: 0 !important;
+                padding: 0 !important;
+                line-height: 1 !important;
             }
             
             .subheading {
                 text-align: center;
                 color: #555;
                 font-weight: 400;
-                margin-top: 0;
-                margin-bottom: 20px;
-                line-height: 1.2;
+                margin: 2px 0 10px 0 !important;
+                padding: 0 !important;
+                line-height: 1 !important;
             }
             
             .stButton > button {
@@ -295,10 +310,39 @@ def show_login_page():
             animation: gradient 15s ease infinite;
         "></div>
     """, unsafe_allow_html=True)
+    
+    # Hide Streamlit default elements
+    st.markdown("""
+        <style>
+            #MainMenu {visibility: hidden;}
+            footer {visibility: hidden;}
+            .stDeployButton {display:none;}
+            
+            /* Zero out all padding and margins at the top */
+            .stApp > header {
+                display: none;
+            }
+            
+            /* Ensure the app starts from the very top */
+            .stApp {
+                margin-top: 0 !important;
+            }
+            
+            /* Force no spacing at the top */
+            .element-container:first-child {
+                margin-top: 0 !important;
+                padding-top: 0 !important;
+            }
+        </style>
+    """, unsafe_allow_html=True)
 
-    # Logo and Header
-    st.markdown("<h1 class='centered-heading' style='margin-bottom: 0; padding-bottom: 0;'>TransPolymer</h1>", unsafe_allow_html=True)
-    st.markdown("<h4 class='subheading' style='margin-top: 5px;'>Get quick predictions using advanced polymer technology</h4>", unsafe_allow_html=True)
+    # Logo and Header - Using a div container with strict spacing control
+    st.markdown("""
+        <div class="app-header-container">
+            <h1 class="centered-heading">TransPolymer</h1>
+            <h4 class="subheading">Get quick predictions using advanced polymer technology</h4>
+        </div>
+    """, unsafe_allow_html=True)
     
     # Initialize session state variables
     if "auth_mode" not in st.session_state:
