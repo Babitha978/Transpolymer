@@ -6,7 +6,7 @@ import contact
 import login_page as login  # Renamed login.py to login_page.py for clarity and to avoid naming conflicts
 
 # ✅ Must be first Streamlit command
-#st.set_page_config(page_title="TransPolymer", layout="wide", page_icon="🧪")
+st.set_page_config(page_title="TransPolymer", layout="wide", page_icon="🧪")
 
 # ✅ Ensure users collection exists
 login.create_users_collection()
