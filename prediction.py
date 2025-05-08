@@ -299,18 +299,7 @@ def show_sidebar():
     else:
         st.sidebar.write("No prediction history available.")
 
-# Show example SMILES
-def show_examples():
-    st.markdown("<div class='sub-header'>Example SMILES</div>", unsafe_allow_html=True)
-    cols = st.columns(len(EXAMPLE_SMILES))
-    
-    for i, (col, smiles) in enumerate(zip(cols, EXAMPLE_SMILES)):
-        polymer_name = ["Polyisobutylene", "Polypropylene", "Polyethylene", "Polystyrene", "PMMA"][i]
-        with col:
-            if st.button(f"{polymer_name}", key=f"example_{i}"):
-                st.session_state.smiles_input = smiles
-                st.experimental_rerun()
-
+ 
 # Property visualization
 def visualize_properties(results):
     st.markdown("<div class='sub-header'>Property Visualization</div>", unsafe_allow_html=True)
