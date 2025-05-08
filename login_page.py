@@ -361,8 +361,13 @@ def show_login_page():
                 else:
                     st.session_state.toast = ("error", "Invalid username or password")
                 st.rerun()
+                
+            # Forgot Password Button
+            if st.button("Forgot Password?", key="forgot_btn"):
+                st.session_state.auth_mode = "forgot"
+                st.rerun()
             
-            # Switch to Sign Up link
+            # Sign Up Button
             if st.button("Sign Up", key="switch_to_signup"):
                 st.session_state.auth_mode = "signup"
                 st.rerun()
