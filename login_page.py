@@ -2,32 +2,19 @@ import streamlit as st
 import bcrypt
 from db import get_database
 
-# ✅ MUST be the first Streamlit command
-st.set_page_config(
-    page_title="TransPolymer",
-    layout="wide",
-    initial_sidebar_state="collapsed",
-    page_icon="🧪"
-)
-
 def create_users_collection():
     db = get_database()
     if "users" not in db.list_collection_names():
         db.create_collection("users")
 
-def signup(username, first_name, last_name, email, password):
+def signup(data):
     db = get_database()
-    if db.users.find_one({"username": username}):
+    if db.users.find_one({"username": data["username"]}):
         st.error("Username already exists")
     else:
-        hashed = bcrypt.hashpw(password.encode(), bcrypt.gensalt())
-        db.users.insert_one({
-            "username": username,
-            "first_name": first_name,
-            "last_name": last_name,
-            "email": email,
-            "password": hashed
-        })
+        hashed = bcrypt.hashpw(data["password"].encode(), bcrypt.gensalt())
+        data["password"] = hashed
+        db.users.insert_one(data)
         st.success("Account created. Please log in.")
 
 def login_user(username, password):
@@ -49,99 +36,59 @@ def reset_password(email, new_password):
         db.users.update_one({"email": email}, {"$set": {"password": hashed}})
         return True
     return False
+
 def show_login_page():
-    # Custom CSS
     st.markdown("""
-<style>
-    html, body, .stApp {
-        margin: 0 !important;
-        padding: 0 !important;
-        height: 100% !important;
-        overflow-x: hidden !important;
-        overflow-y: auto !important;
-        background-color: #1C2526 !important;  /* Dark background */
-    }
+        <style>
+            .main .block-container {
+                padding-top: 1rem !important;
+                padding-bottom: 1rem !important;
+            }
+            .login-card {
+                background-color: #f0f2f6;
+                border-radius: 12px;
+                padding: 25px 30px;
+                box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            }
+            .centered-heading {
+                text-align: center;
+                color: #4B8BBE;
+            }
+            .subheading {
+                text-align: center;
+                color: gray;
+            }
+            .stButton > button {
+                width: 100%;
+                padding: 6px 0;
+                font-size: 14px;
+                background-color: #4B8BBE;
+                color: white;
+                border: none;
+                border-radius: 5px;
+            }
+        </style>
+    """, unsafe_allow_html=True)
 
-    .block-container {
-        padding-top: 0rem !important;
-        padding-bottom: 0rem !important;
-        padding-left: 0rem !important;
-        padding-right: 0rem !important;
-    }
-
-    header, footer, [data-testid="stHeader"] {
-        display: none !important;
-    }
-
-    .login-card {
-        background-color: transparent !important;  /* No background for the card */
-        border-radius: 12px;
-        padding: 25px 30px;
-    }
-
-    .centered-heading {
-        text-align: center;
-        color: #4B8BBE;
-    }
-
-    .subheading {
-        text-align: center;
-        color: gray;
-        margin-bottom: 0 !important;  /* Reduce space below subtitle */
-    }
-
-    .stButton > button {
-        width: 100%;
-        padding: 6px 0;
-        font-size: 14px;
-        background-color: #4B8BBE;
-        color: white;
-        border: none;
-        border-radius: 5px;
-    }
-
-    div[data-baseweb="radio"] > div {
-        background-color: #4B8BBE !important;
-        color: white !important;
-        border-radius: 5px !important;
-        margin-top: 0 !important;  /* Remove space above radio buttons */
-    }
-
-    .stTextInput > div > div > input {
-        background-color: #2E3B3E !important;  /* Dark input field background */
-        color: white !important;
-        border: none !important;
-        border-radius: 5px !important;
-    }
-
-    .stTextInput > div > div > label {
-        color: white !important;  /* Input label color */
-    }
-</style>
-""", unsafe_allow_html=True)
-
-    # Initialize mode
-    if "auth_mode" not in st.session_state:
-        st.session_state.auth_mode = "login"
-
-    # Title and subtitle
     st.markdown("<h1 class='centered-heading'>TransPolymer</h1>", unsafe_allow_html=True)
     st.markdown("<h4 class='subheading'>Get quick predictions using TransPolymer</h4>", unsafe_allow_html=True)
 
-    # Centered form
     col1, col2, col3 = st.columns([1, 2, 1])
     with col2:
         st.markdown("<div class='login-card'>", unsafe_allow_html=True)
 
-        # Auth Mode Toggle using st.radio
-        auth_mode = st.radio("Select", ["Login", "Sign Up", "Forgot Password"], 
-                             horizontal=True, label_visibility="collapsed")
+        col_login, col_signup = st.columns(2)
+        with col_login:
+            if st.button("Login", key="login_btn"):
+                st.session_state.auth_mode = "login"
+        with col_signup:
+            if st.button("Sign Up", key="signup_btn"):
+                st.session_state.auth_mode = "signup"
 
-        st.session_state.auth_mode = {
-            "Login": "login",
-            "Sign Up": "signup",
-            "Forgot Password": "forgot"
-        }[auth_mode]
+        if "auth_mode" not in st.session_state:
+            st.session_state.auth_mode = "login"
+
+        st.markdown("<br>", unsafe_allow_html=True)
 
         # --- Login Mode ---
         if st.session_state.auth_mode == "login":
@@ -154,18 +101,45 @@ def show_login_page():
                     st.rerun()
                 else:
                     st.error("Invalid username or password")
-            st.markdown("<a href='#' style='color: #4B8BBE; text-align: center; display: block;'>Forgot Password?</a>", unsafe_allow_html=True)
+            if st.button("Forgot Password?"):
+                st.session_state.auth_mode = "forgot"
+                st.rerun()
 
         # --- Signup Mode ---
         elif st.session_state.auth_mode == "signup":
-            username = st.text_input("New Username", key="signup_username")
-            first_name = st.text_input("First Name", key="signup_first_name")
-            last_name = st.text_input("Last Name", key="signup_last_name")
+            role = st.selectbox("Sign up as", ["Scientist", "Student", "Researcher"], key="role")
+
+            username = st.text_input("Username", key="signup_username")
             email = st.text_input("Email", key="signup_email")
+            state = st.text_input("State", key="signup_state")
             password = st.text_input("Password", type="password", key="signup_password")
 
+            # Role-specific fields in the desired order
+            if role == "Scientist" or role == "Researcher":
+                organisation = st.text_input("Organisation", key="signup_organisation")
+                signup_data = {
+                    "role": role,
+                    "username": username,
+                    "email": email,
+                    "organisation": organisation,
+                    "state": state,
+                    "password": password
+                }
+            elif role == "Student":
+                student_id = st.text_input("Student ID", key="signup_student_id")
+                college_name = st.text_input("College Name", key="signup_college")
+                signup_data = {
+                    "role": role,
+                    "username": username,
+                    "student_id": student_id,
+                    "college_name": college_name,
+                    "email": email,
+                    "state": state,
+                    "password": password
+                }
+
             if st.button("Create Account"):
-                signup(username, first_name, last_name, email, password)
+                signup(signup_data)
                 st.session_state.auth_mode = "login"
                 st.rerun()
 
