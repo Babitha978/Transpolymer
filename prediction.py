@@ -372,9 +372,7 @@ def show():
             st.session_state.smiles_input = ""
             st.experimental_rerun()
     
-    # Example SMILES section
-    show_examples()
-    
+
     # Input validation
     is_valid = False
     if smiles_input:
