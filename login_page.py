@@ -82,7 +82,7 @@ def show_login_page():
             
             .app-header-container {
                 margin: 0 !important;
-                padding: 20px 0 10px 0 !important;
+                padding: 20px 0 5px 0 !important; /* Reduced bottom padding from 10px to 5px */
                 line-height: 1 !important;
             }
             
@@ -95,14 +95,14 @@ def show_login_page():
                 margin: 0 !important;
                 padding: 0 !important;
                 line-height: 1.2 !important;
-                font-size: 2.5rem !important;
+                font-size: 3.5rem !important; /* Increased from 2.5rem to 3.5rem */
             }
             
             .subheading {
                 text-align: center;
                 color: #ddd;
                 font-weight: 400;
-                margin: 10px 0 20px 0 !important;
+                margin: 5px 0 15px 0 !important; /* Reduced from 10px top and 20px bottom to 5px top and 15px bottom */
                 padding: 0 !important;
                 line-height: 1.2 !important;
             }
