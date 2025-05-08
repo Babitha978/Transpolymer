@@ -232,15 +232,7 @@ def get_molecule_image(smiles):
         return base64.b64encode(buffered.getvalue()).decode()
     return None
 
-# Example SMILES for users to try
-EXAMPLE_SMILES = [
-    "CC(C)(C)CC(C)(C)C",  # Polyisobutylene
-    "CCC(C)CC(C)CC",      # Polypropylene
-    "CCCCCCCC",           # Polyethylene
-    "CC(C)(c1ccccc1)C",   # Polystyrene
-    "COC(=O)C(C)OC(=O)C", # PMMA
-]
-
+ 
 # Get history from database
 def get_prediction_history(limit=5):
     db = get_database()
