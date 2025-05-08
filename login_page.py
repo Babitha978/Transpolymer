@@ -38,72 +38,40 @@ def reset_password(email, new_password):
     return False
 
 def show_login_page():
-    # Set page configuration
-    st.set_page_config(
-        page_title="TransPolymer Login",
-        layout="centered",
-        initial_sidebar_state="collapsed"
-    )
-    
-    # Custom CSS for dark theme
     st.markdown("""
         <style>
-            .stApp {
-                background-color: #121318;
-                color: white;
-            }
             .main .block-container {
                 padding-top: 1rem !important;
                 padding-bottom: 1rem !important;
             }
             .login-card {
-                background-color: #1e2028;
+                background-color: #f0f2f6;
                 border-radius: 12px;
                 padding: 25px 30px;
-                box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+                box-shadow: 0 4px 8px rgba(0,0,0,0.1);
             }
             .centered-heading {
                 text-align: center;
-                color: #4c87c0;
-                margin-bottom: 0;
+                color: #4B8BBE;
             }
             .subheading {
                 text-align: center;
-                color: #e6e6e6;
-                margin-bottom: 20px;
+                color: gray;
             }
             .stButton > button {
                 width: 100%;
-                padding: 8px 0;
-                font-size: 16px;
-                background-color: #4c87c0;
+                padding: 6px 0;
+                font-size: 14px;
+                background-color: #4B8BBE;
                 color: white;
                 border: none;
                 border-radius: 5px;
-            }
-            .stButton > button:hover {
-                background-color: #3a6a9e;
-            }
-            .stTextInput > div > div > input, .stSelectbox > div > div > div {
-                background-color: #252830;
-                color: white;
-                border: 1px solid #333;
-            }
-            .forgot-password {
-                text-align: center;
-                margin-top: 10px;
-            }
-            .stSelectbox > div > div > div {
-                background-color: #252830 !important;
-            }
-            .stSelectbox > div > div > div > div {
-                color: white !important;
             }
         </style>
     """, unsafe_allow_html=True)
 
     st.markdown("<h1 class='centered-heading'>TransPolymer</h1>", unsafe_allow_html=True)
-    st.markdown("<h4 class='subheading'>Get quick predictions using advanced polymer technology</h4>", unsafe_allow_html=True)
+    st.markdown("<h4 class='subheading'>Get quick predictions using TransPolymer</h4>", unsafe_allow_html=True)
 
     col1, col2, col3 = st.columns([1, 2, 1])
     with col2:
@@ -126,7 +94,6 @@ def show_login_page():
         if st.session_state.auth_mode == "login":
             username = st.text_input("Username", key="login_username")
             password = st.text_input("Password", type="password", key="login_password")
-            
             if st.button("Login Now"):
                 if login_user(username, password):
                     st.session_state.logged_in = True
@@ -134,12 +101,9 @@ def show_login_page():
                     st.rerun()
                 else:
                     st.error("Invalid username or password")
-            
-            st.markdown("<div class='forgot-password'>", unsafe_allow_html=True)
-            if st.button("Forgot Password?", key="forgot_btn"):
+            if st.button("Forgot Password?"):
                 st.session_state.auth_mode = "forgot"
                 st.rerun()
-            st.markdown("</div>", unsafe_allow_html=True)
 
         # --- Signup Mode ---
         elif st.session_state.auth_mode == "signup":
@@ -192,6 +156,3 @@ def show_login_page():
                     st.error("Email not found.")
 
         st.markdown("</div>", unsafe_allow_html=True)
-
-if __name__ == "__main__":
-    show_login_page()
