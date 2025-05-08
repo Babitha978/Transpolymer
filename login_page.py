@@ -95,7 +95,7 @@ def show_login_page():
                 margin: 0 !important;
                 padding: 0 !important;
                 line-height: 1.2 !important;
-                font-size: 3.5rem !important; /* Increased from 2.5rem to 3.5rem */
+                font-size: 4.0rem !important; /* Increased from 2.5rem to 3.5rem */
             }
             
             .subheading {
@@ -107,8 +107,10 @@ def show_login_page():
                 line-height: 1.2 !important;
             }
             
+            # Find this CSS class in your show_login_page() function:
+
             .stButton > button {
-                width: 100%;
+                width: 60%; /* Change from 100% to 70% or any desired width */
                 padding: 12px 0;
                 font-size: 16px;
                 background: linear-gradient(90deg, #4B8BBE, #306998);
@@ -120,6 +122,9 @@ def show_login_page():
                 font-weight: 500;
                 box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
                 margin-top: 10px;
+                margin-left: auto; /* Add this line to center the button */
+                margin-right: auto; /* Add this line to center the button */
+                display: block; /* Add this line to make margins work */
             }
             
             .stButton > button:hover {
