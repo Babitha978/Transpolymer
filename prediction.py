@@ -370,7 +370,6 @@ def show():
         st.markdown("<br>", unsafe_allow_html=True)
         if st.button("Clear", key="clear_button"):
             st.session_state.smiles_input = ""
-            st.experimental_rerun()
     
 
     # Input validation
