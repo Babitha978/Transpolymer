@@ -51,9 +51,18 @@ def show_login_page():
             }
             
             .main .block-container {
-                padding-top: 1rem !important;
+                padding-top: 0.5rem !important;
                 padding-bottom: 1rem !important;
                 max-width: 1000px;
+            }
+            
+            /* Remove default Streamlit padding */
+            .css-18e3th9 {
+                padding-top: 0 !important;
+            }
+            
+            .css-1d391kg {
+                padding-top: 0 !important;
             }
             
             .login-card {
@@ -73,13 +82,17 @@ def show_login_page():
                 -webkit-background-clip: text;
                 -webkit-text-fill-color: transparent;
                 margin-bottom: 0;
+                padding-bottom: 0;
+                line-height: 1.2;
             }
             
             .subheading {
                 text-align: center;
                 color: #555;
                 font-weight: 400;
-                margin-bottom: 30px;
+                margin-top: 0;
+                margin-bottom: 20px;
+                line-height: 1.2;
             }
             
             .stButton > button {
@@ -284,8 +297,8 @@ def show_login_page():
     """, unsafe_allow_html=True)
 
     # Logo and Header
-    st.markdown("<h1 class='centered-heading'>TransPolymer</h1>", unsafe_allow_html=True)
-    st.markdown("<h4 class='subheading'>Get quick predictions using advanced polymer technology</h4>", unsafe_allow_html=True)
+    st.markdown("<h1 class='centered-heading' style='margin-bottom: 0; padding-bottom: 0;'>TransPolymer</h1>", unsafe_allow_html=True)
+    st.markdown("<h4 class='subheading' style='margin-top: 5px;'>Get quick predictions using advanced polymer technology</h4>", unsafe_allow_html=True)
     
     # Initialize session state variables
     if "auth_mode" not in st.session_state:
