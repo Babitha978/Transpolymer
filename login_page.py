@@ -102,7 +102,7 @@ def show_login_page():
                 text-align: center;
                 color: #ddd;
                 font-weight: 400;
-                margin: 5px 0 15px 0 !important; /* Reduced from 10px top and 20px bottom to 5px top and 15px bottom */
+                margin: 5px 0 10px 0 !important; /* Reduced from 10px top and 20px bottom to 5px top and 15px bottom */
                 padding: 0 !important;
                 line-height: 1.2 !important;
             }
