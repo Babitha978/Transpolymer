@@ -9,4 +9,4 @@ joblib
 scikit-learn
 streamlit-extras
 bcrypt
-
+pubchempy
