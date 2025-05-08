@@ -348,7 +348,8 @@ def visualize_properties(results):
         with cols[i % 3]:
             st.markdown(f"<div class='property-card'>", unsafe_allow_html=True)
             st.markdown(f"<h4>{prop}</h4>", unsafe_allow_html=True)
-            st.progress(norm_val)
+            # Ensure the value is a float between 0 and 1
+            st.progress(float(norm_val))
             st.markdown(f"<h3 style='text-align: center;'>{results[prop]:.4f}</h3>", unsafe_allow_html=True)
             st.markdown("</div>", unsafe_allow_html=True)
     
@@ -430,7 +431,7 @@ def show():
             model = load_model()
             tokenizer, chemberta = load_chemberta()
             scalers = load_scalers()
-            progress_bar.progress(25)
+            progress_bar.progress(0.25)  # Ensure float value between 0 and 1
             time.sleep(0.5)  # Simulate processing time for better UX
             
             # Step 2: Compute molecular features
@@ -440,13 +441,13 @@ def show():
             fingerprint = get_morgan_fingerprint(smiles_input)
             fingerprint_tensor = torch.tensor(fingerprint, dtype=torch.float32)
             features = torch.cat([descriptors_tensor, fingerprint_tensor], dim=1).to(device)
-            progress_bar.progress(50)
+            progress_bar.progress(0.50)  # Ensure float value between 0 and 1
             time.sleep(0.5)  # Simulate processing time
             
             # Step 3: Generate embeddings
             status_text.text("Generating ChemBERTa embeddings...")
             embedding = get_chemberta_embedding(smiles_input, tokenizer, chemberta)
-            progress_bar.progress(75)
+            progress_bar.progress(0.75)  # Ensure float value between 0 and 1
             time.sleep(0.5)  # Simulate processing time
             
             # Step 4: Make predictions
@@ -462,7 +463,7 @@ def show():
             ], axis=1)
             
             results = {key: val for key, val in zip(keys, preds_rescaled.flatten())}
-            progress_bar.progress(100)
+            progress_bar.progress(1.0)  # Ensure float value between 0 and 1
             status_text.empty()
             
             # Save to database
