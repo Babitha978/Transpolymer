@@ -147,32 +147,6 @@ def show_login_page():
                 padding: 2px 15px;
             }
             
-            .tab-btns {
-                display: flex;
-                margin-bottom: 20px;
-                overflow: hidden;
-                border-radius: 10px;
-                background: #f0f2f6;
-                padding: 5px;
-            }
-            
-            .tab-btn {
-                flex: 1;
-                text-align: center;
-                padding: 10px 0;
-                cursor: pointer;
-                transition: all 0.3s ease;
-                font-weight: 500;
-                color: #555;
-                border-radius: 6px;
-            }
-            
-            .tab-btn.active {
-                background: linear-gradient(90deg, #4B8BBE, #306998);
-                color: white;
-                box-shadow: 0 4px 6px rgba(75, 139, 190, 0.2);
-            }
-            
             .form-fade {
                 animation: fadeIn 0.5s ease forwards;
                 opacity: 0;
@@ -207,7 +181,7 @@ def show_login_page():
                 100% { transform: rotate(360deg); }
             }
             
-            .forgot-link {
+            .forgot-link, .switch-link {
                 color: #4B8BBE;
                 text-align: right;
                 cursor: pointer;
@@ -217,7 +191,7 @@ def show_login_page():
                 display: block;
             }
             
-            .forgot-link:hover {
+            .forgot-link:hover, .switch-link:hover {
                 text-decoration: underline;
             }
             
@@ -367,46 +341,6 @@ def show_login_page():
     col1, col2, col3 = st.columns([1, 10, 1])
     with col2:
         st.markdown("<div class='login-card'>", unsafe_allow_html=True)
-        
-        # Custom tab buttons
-        if st.session_state.auth_mode in ["login", "signup"]:
-            st.markdown("""
-                <div class="tab-btns">
-                    <div class="tab-btn login-tab" id="login-tab">Login</div>
-                    <div class="tab-btn signup-tab" id="signup-tab">Sign Up</div>
-                </div>
-                
-                <script>
-                    // This will be handled by the Streamlit event handlers below
-                </script>
-            """, unsafe_allow_html=True)
-            
-            # Handle tab switching with Streamlit
-            col_login, col_signup = st.columns(2)
-            with col_login:
-                if st.button("Login", key="login_tab_btn", help="Switch to login"):
-                    st.session_state.auth_mode = "login"
-                    st.rerun()
-            with col_signup:
-                if st.button("Sign Up", key="signup_tab_btn", help="Switch to sign up"):
-                    st.session_state.auth_mode = "signup"
-                    st.rerun()
-            
-            # Apply active class to current tab using JavaScript
-            if st.session_state.auth_mode == "login":
-                st.markdown("""
-                    <script>
-                        document.querySelector(".login-tab").classList.add("active");
-                        document.querySelector(".signup-tab").classList.remove("active");
-                    </script>
-                """, unsafe_allow_html=True)
-            else:
-                st.markdown("""
-                    <script>
-                        document.querySelector(".signup-tab").classList.add("active");
-                        document.querySelector(".login-tab").classList.remove("active");
-                    </script>
-                """, unsafe_allow_html=True)
 
         # Loading spinner
         if st.session_state.loading:
@@ -436,6 +370,12 @@ def show_login_page():
             st.markdown('<a class="forgot-link" id="forgot-link">Forgot Password?</a>', unsafe_allow_html=True)
             if st.button("Forgot Password?", key="forgot_btn"):
                 st.session_state.auth_mode = "forgot"
+                st.rerun()
+            
+            # Switch to Sign Up link
+            st.markdown('<a class="switch-link">Don\'t have an account? Sign Up</a>', unsafe_allow_html=True)
+            if st.button("Sign Up", key="switch_to_signup"):
+                st.session_state.auth_mode = "signup"
                 st.rerun()
             
             # Login button with animation
@@ -513,6 +453,12 @@ def show_login_page():
                 st.markdown('<div class="form-label">Confirm Password</div>', unsafe_allow_html=True)
                 confirm_password = st.text_input("", type="password", key="signup_confirm", placeholder="Confirm password")
                 st.markdown('</div>', unsafe_allow_html=True)
+            
+            # Switch to Login link
+            st.markdown('<a class="switch-link">Already have an account? Login</a>', unsafe_allow_html=True)
+            if st.button("Login", key="switch_to_login"):
+                st.session_state.auth_mode = "login"
+                st.rerun()
             
             # Prepare signup data
             if role == "Student":
