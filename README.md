@@ -8,6 +8,6 @@ app_file: app.py
 tags:
   - streamlit
 pinned: false
-short_description: Streamlit template space
+short_description: Ai model
 license: mit
 ---
